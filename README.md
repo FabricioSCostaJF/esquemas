@@ -45,7 +45,8 @@ tools/build.sh && docker compose up -d      # http://localhost:8097
 docker run --rm -v $PWD:/e:ro php:8.2-cli php /e/testes/token.php
 export PLAYWRIGHT=/caminho/do/playwright/index.mjs   # app.mjs e uso.mjs; sem isso, usa o pacote `playwright` instalado
 node testes/api.mjs & node testes/app.mjs & node testes/uso.mjs & wait
-tools/deploy.sh                             # publica (ver COMANDO.md)
+tools/deploy.sh --sem-conta                 # publica sem login nem banco (tudo no navegador)
+tools/deploy.sh                             # publica com login do Google (pede o banco e o ID do cliente)
 ```
 
 ## Voltar uma publicação
