@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; --f: #f5f6f8; --t: #161a22; --t2: #4b5466; --a: #3566cc; --b: #e0e3e9; }
+[data-tema='escuro'] { color-scheme: dark; --f: #0d0f13; --t: #e6e9ef; --t2: #a2aaba; --a: #7aa2f0; --b: #252a35; }
+body { margin: 0; background: var(--f); color: var(--t); font: 1rem/1.65 'Segoe UI', system-ui, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 1.5rem 0 .25rem; }
+h2 { font-size: 1.0625rem; margin: 2rem 0 .25rem; }
+p, li { color: var(--t2); } strong { color: var(--t); } ul { padding-left: 1.2rem; } a { color: var(--a); }
+.volta { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; text-decoration: none; color: var(--t); } .volta img { width: 1.75rem; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--b); }

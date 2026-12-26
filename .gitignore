@@ -1,0 +1,39 @@
+# Dependências e saída de build (refeitas por npm ci e tools/build.sh)
+node_modules/
+dist/
+*.tsbuildinfo
+web/vite.config.d.ts
+web/vite.config.js
+.vite/
+coverage/
+
+# Rascunho, provas, fotos dos testes e backups
+.tmp/
+backups/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.sql
+*.sql.gz
+*.log
+*.mp4
+*.mov
+
+# Segredos e configuração da máquina
+.env
+.env.*
+!.env.example
+.accounts
+*.keys
+
+# Notas internas do agente
+COMANDO.md
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

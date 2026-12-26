@@ -1,0 +1,297 @@
+/* Lapidário — canivete do Fabricio.
+   Pele neutra nos dois temas; o azul só aparece onde há ação, foco ou seleção.
+   Tudo mede em rem: o controle de fonte muda o font-size da raiz e o app inteiro acompanha. */
+
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-tema='escuro'], [data-tema='escuro'] *));
+
+:root,
+[data-tema='escuro'] {
+  --fundo: #0d0f13;
+  --lateral: #111419;
+  --cartao: #161920;
+  --elevado: #1c2029;
+  --borda: #252a35;
+  --borda-forte: #353c4b;
+  --texto: #e6e9ef;
+  --texto-2: #a2aaba;
+  --texto-3: #868ea1;
+  --azul: #7aa2f0;
+  --azul-forte: #5b87dd;
+  --azul-texto: #0b1220;
+  --azul-tinta: rgb(122 162 240 / 0.13);
+  --sucesso: #6fcf97;
+  --aviso: #e8b65a;
+  --aviso-tinta: rgb(232 182 90 / 0.12);
+  --perigo: #ec8585;
+  --perigo-tinta: rgb(236 133 133 / 0.12);
+  --estrela: #f2c55c;
+  /* Agenda — paleta categórica das agendas no escuro (validada: banda L 0.48–0.67,
+     contraste ≥3:1 sobre o elevado). A cor segue a AGENDA, nunca o índice de render.
+     Variável de verdade (não só token do Tailwind): o seletor de cor grava var(--color-cal-N). */
+  --color-cal-1: #3987e5; --color-cal-2: #d95926; --color-cal-3: #199e70; --color-cal-4: #c98500; --color-cal-5: #d55181;
+  --color-cal-6: #9085e9; --color-cal-7: #008300; --color-cal-8: #e66767; --color-cal-9: #2499b0; --color-cal-10: #b06fd8;
+  --cal-fill: 18%;
+  --cal-fill-hover: 26%;
+  --sombra: 0 10px 30px -12px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+[data-tema='claro'] {
+  --fundo: #f5f6f8;
+  --lateral: #eceef2;
+  --cartao: #ffffff;
+  --elevado: #f0f2f6;
+  --borda: #e0e3e9;
+  --borda-forte: #c9ced8;
+  --texto: #161a22;
+  --texto-2: #4b5466;
+  --texto-3: #5f6879;
+  --azul: #3566cc;
+  --azul-forte: #2953b0;
+  --azul-texto: #ffffff;
+  --azul-tinta: rgb(53 102 204 / 0.1);
+  --sucesso: #1f8a4c;
+  --aviso: #a86b00;
+  --aviso-tinta: rgb(168 107 0 / 0.1);
+  --perigo: #c43c3c;
+  --perigo-tinta: rgb(196 60 60 / 0.09);
+  --estrela: #d99a00;
+  --color-cal-1: #2a78d6; --color-cal-2: #eb6834; --color-cal-3: #1baf7a; --color-cal-4: #eda100; --color-cal-5: #e87ba4;
+  --color-cal-6: #4a3aa7; --color-cal-7: #008300; --color-cal-8: #e34948; --color-cal-9: #1595b0; --color-cal-10: #8b46c9;
+  --cal-fill: 12%;
+  --cal-fill-hover: 20%;
+  --sombra: 0 12px 32px -14px rgb(20 30 50 / 0.28), 0 2px 6px -2px rgb(20 30 50 / 0.12);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--fundo);
+  --color-lateral: var(--lateral);
+  --color-card: var(--cartao);
+  --color-elevado: var(--elevado);
+  --color-accent: var(--elevado);
+  --color-border: var(--borda);
+  --color-borda-forte: var(--borda-forte);
+  --color-foreground: var(--texto);
+  --color-texto-2: var(--texto-2);
+  --color-muted-foreground: var(--texto-3);
+  --color-primary: var(--azul);
+  --color-primary-forte: var(--azul-forte);
+  --color-primary-foreground: var(--azul-texto);
+  --color-primary-tinta: var(--azul-tinta);
+  --color-sucesso: var(--sucesso);
+  --color-aviso: var(--aviso);
+  --color-aviso-tinta: var(--aviso-tinta);
+  --color-destructive: var(--perigo);
+  --color-perigo-tinta: var(--perigo-tinta);
+  --color-estrela: var(--estrela);
+  --shadow-flutua: var(--sombra);
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', ui-monospace, monospace;
+  --ease-corte: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Agenda — os nomes que o módulo usa (bg-surface, text-muted, border-line…) apontam
+     para a mesma pele do ecossistema: um tema, um controle de tema, os dois mundos. */
+  --color-bg: var(--fundo);
+  --color-surface: var(--cartao);
+  --color-surface-2: var(--elevado);
+  --color-line: var(--borda);
+  --color-fg: var(--texto);
+  --color-muted: var(--texto-2);
+  --color-primary-fg: var(--azul-texto);
+  --color-success: var(--sucesso);
+  --color-danger: var(--perigo);
+  /* Alerta de compromisso (janela-toast): vermelho sóbrio, texto branco. */
+  --color-alert: var(--alerta);
+  --color-alert-fg: #ffffff;
+  /* Alerta de rotina (ex.: Agentes sincronizados): ardósia com fio azul contido, sem alarme. */
+  --color-alert-ok: var(--alerta-ok);
+}
+
+:root {
+  /* Grade de tempo da Agenda (Dia/Semana). */
+  --cal-hour: 56px;
+  --cal-rail: 64px;
+  --cal-rail-w: 3px;
+  /* Alerta da janela-toast (vermelho sóbrio, texto branco) e o de rotina; uma paleta pode trocar. */
+  --alerta: #dc3545;
+  --alerta-ok: #1f2733;
+}
+
+@layer base {
+  * { border-color: var(--borda); }
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  ::selection { background: var(--azul-tinta); }
+  :focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; border-radius: 6px; }
+  input:focus-visible, textarea:focus-visible { outline: none; }
+  input[type='search']::-webkit-search-cancel-button { display: none; }
+}
+
+/* Campos de texto no tema escuro: tom sobre tom (05/12/2026, pedido do Fabricio, referência: a caixa do ChatGPT).
+   O campo é um degrau acima do --elevado, no mesmo azul-acinzentado da casca: aparece sobre fundo, cartão e
+   elevado sem gritar; letra quase branca e texto de exemplo cinza (contraste 4,8:1 sobre o campo).
+   (Antes: #3f3f3f com letra e exemplo brancos — claro demais.)
+   Fora de @layer de propósito — regra sem camada vence os bg-* das utilities do Tailwind. */
+:root:not([data-tema='claro']) {
+  --campo: #21252e;
+  --campo-texto: #eceef3;
+  --campo-dica: #8a92a3;
+}
+:root:not([data-tema='claro']) :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), select, textarea:not(.esq-campo)) {
+  background-color: var(--campo);
+  color: var(--campo-texto);
+}
+/* O texto de exemplo (placeholder) — o Tailwind pinta ele à parte com placeholder:text-* */
+:root:not([data-tema='claro']) :is(input, textarea:not(.esq-campo))::placeholder {
+  color: var(--campo-dica);
+  opacity: 1;
+}
+/* Busca com ícone (e a da paleta Ctrl+K, e o "Adicionar tarefa" do Tarefas): a moldura inteira é o campo — pinta ela, o input fica transparente dentro */
+:root:not([data-tema='claro']) :has(> input[data-busca], > input[role='combobox'], > input[data-nova-tarefa], > textarea[data-chat]) {
+  background-color: var(--campo);
+}
+:root:not([data-tema='claro']) :is(input[data-busca], input[role='combobox'], input[data-nova-tarefa], textarea[data-chat]) {
+  background-color: transparent;
+}
+
+
+/* Troca de tema sem tudo entrar em transição ao mesmo tempo */
+.sem-transicao, .sem-transicao * { transition: none !important; }
+
+@keyframes surge {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.surge { animation: surge 0.18s var(--ease-corte) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  /* Sem movimento: o lampejo vira marca parada pelos 600 ms (some seco); o fio do prazo não aparece. */
+}
+
+/* Scrollbar tematizada (mesmo espírito do Atrium) */
+* { scrollbar-width: thin; scrollbar-color: var(--borda-forte) transparent; }
+
+
+/* ---------------------------------------------------------------------------
+   Divisória arrastável (src/ui/Divisoria.tsx) — deita sobre a borda que já existe
+   entre dois boxes, sem roubar espaço; no hover/arraste a linha acende e a pega aparece.
+   --------------------------------------------------------------------------- */
+@layer components {
+.divisoria {
+  position: relative;
+  z-index: 6;
+  flex-shrink: 0;
+  touch-action: none;
+  outline: none;
+  display: grid;
+  place-items: center;
+}
+.divisoria-x {
+  width: 7px;
+  margin-inline: -3px -4px;
+  cursor: col-resize;
+  align-self: stretch;
+}
+.divisoria-y {
+  height: 7px;
+  margin-block: -3px -4px;
+  cursor: row-resize;
+}
+.divisoria::after {
+  content: '';
+  position: absolute;
+  background: transparent;
+  transition: background-color 0.12s;
+}
+.divisoria-x::after {
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 1px;
+}
+.divisoria-y::after {
+  left: 0;
+  right: 0;
+  top: 3px;
+  height: 1px;
+}
+.divisoria-pega {
+  position: relative;
+  z-index: 1;
+  border-radius: 999px;
+  background: var(--borda-forte);
+  opacity: 0;
+  transition: opacity 0.12s, background-color 0.12s, height 0.12s, width 0.12s;
+}
+.divisoria-x .divisoria-pega {
+  width: 3px;
+  height: 2.125rem;
+}
+.divisoria-y .divisoria-pega {
+  width: 2.125rem;
+  height: 3px;
+}
+.divisoria:hover::after,
+.divisoria:focus-visible::after,
+.lap-arrastando .divisoria:active::after {
+  background: color-mix(in srgb, var(--azul) 55%, transparent);
+}
+.divisoria:hover .divisoria-pega,
+.divisoria:focus-visible .divisoria-pega,
+.divisoria:active .divisoria-pega {
+  opacity: 1;
+  background: var(--azul);
+}
+.divisoria-x:hover .divisoria-pega,
+.divisoria-x:active .divisoria-pega {
+  height: 3.375rem;
+}
+.divisoria-y:hover .divisoria-pega,
+.divisoria-y:active .divisoria-pega {
+  width: 3.375rem;
+}
+/* Entre dois cartões: a alça é a calha inteira (o gap), a linha não aparece — só a pega. */
+.divisoria-vao.divisoria-x {
+  width: 1rem;
+  margin-inline: 0;
+}
+.divisoria-vao.divisoria-y {
+  height: 1rem;
+  margin-block: 0;
+}
+.divisoria-vao::after {
+  display: none;
+}
+.divisoria-vao .divisoria-pega {
+  opacity: 0.55;
+}
+body.lap-arrastando,
+body.lap-arrastando * {
+  user-select: none !important;
+}
+body.lap-arrastando-x,
+body.lap-arrastando-x * {
+  cursor: col-resize !important;
+}
+body.lap-arrastando-y,
+body.lap-arrastando-y * {
+  cursor: row-resize !important;
+}
+}

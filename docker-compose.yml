@@ -1,0 +1,32 @@
+# Ensaio local do Esquemas — http://localhost:8097 (rode tools/build.sh antes).
+# O login de teste vem de ensaio/entrar.php, que não vai para dist/. Dados descartáveis.
+name: esquemas
+services:
+  web:
+    build: ensaio
+    ports: ["127.0.0.1:8097:80"]
+    volumes:
+      - ./dist:/var/www/html:ro
+      - ./ensaio:/var/www/ensaio:ro
+      - ./ensaio/config.php:/var/www/esquemas-private/config.php:ro
+    environment:
+      ESQUEMAS_PRIVATE: /var/www/esquemas-private
+      ESQUEMAS_ENSAIO: /var/www/ensaio/entrar.php
+      ESQUEMAS_GOOGLE_CLIENT_ID: ${ESQUEMAS_GOOGLE_CLIENT_ID:-}
+    command: bash -c "php /var/www/html/lib/migrar.php && exec apache2-foreground"
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: esquemas
+      MARIADB_USER: esquemas
+      MARIADB_PASSWORD: esquemas
+      MARIADB_ROOT_PASSWORD: esquemas-root-local
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      retries: 40
+    volumes: ["db:/var/lib/mysql"]
+volumes:
+  db:
