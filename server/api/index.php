@@ -30,10 +30,14 @@ try {
     $lendo = in_array($r, ['eu', 'esquemas', 'esquema'], true);
     if (!$lendo) exigir_post();
     elseif ($_SERVER['REQUEST_METHOD'] !== 'GET') falha(405, 'Use GET.');
+    if (!conta_ligada()) {
+        if ($r === 'eu') responder(['usuario' => null, 'google' => '', 'ensaio' => false, 'contas' => false]);
+        falha(503, 'O login ainda não está ligado neste site.');
+    }
 
     switch ($r) {
         case 'eu':
-            responder(['usuario' => publico(usuario()), 'google' => (string)(config()['google_client_id'] ?? ''), 'ensaio' => function_exists('entrar_ensaio')]);
+            responder(['usuario' => publico(usuario()), 'google' => (string)(config()['google_client_id'] ?? ''), 'ensaio' => function_exists('entrar_ensaio'), 'contas' => true]);
 
         case 'login/nonce':
             frear("nonce|$ip", 60, 600);

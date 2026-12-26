@@ -42,6 +42,12 @@ function pasta_privada(): string
     return $env ? rtrim($env, '/') : dirname(__DIR__, 3) . '/esquemas-private';
 }
 
+/** Sem config.php na pasta privada, o site roda sem contas: a lousa guarda tudo no navegador e não há banco. */
+function conta_ligada(): bool
+{
+    return is_file(pasta_privada() . '/config.php');
+}
+
 function config(): array
 {
     static $c = null;

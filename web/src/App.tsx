@@ -68,10 +68,10 @@ function useAberto(fechar: { current: () => boolean }) {
 }
 
 function Situacao({ onEntrar }: { onEntrar: () => void }) {
-  const { conta, nuvem, gravando, itens } = useArmazem()
+  const { conta, nuvem, gravando, itens, contas } = useArmazem()
   if (!conta && !itens.length) return null
   const [I, t, dica, curto = t] = !conta
-    ? [HardDrive, gravando ? 'Salvando…' : 'Salvo neste navegador', 'Se você limpar os dados do navegador, perde os esquemas. Entre ou baixe uma cópia para garantir.', gravando ? 'Salvando…' : 'Só aqui']
+    ? [HardDrive, gravando ? 'Salvando…' : 'Salvo neste navegador', `Se você limpar os dados do navegador, perde os esquemas. ${contas ? 'Entre ou baixe' : 'Baixe'} uma cópia para garantir.`, gravando ? 'Salvando…' : 'Só aqui']
     : nuvem === 'em-dia' && !gravando
       ? [Cloud, 'Salvo na sua conta', 'Seus esquemas abrem em qualquer computador.', 'Na conta']
       : nuvem === 'sem-rede'
@@ -98,7 +98,7 @@ function Situacao({ onEntrar }: { onEntrar: () => void }) {
 
 export default function App() {
   usePeleDoLapidario()
-  const { pronto, conta, itens, erro, versoes, anonimos } = useArmazem()
+  const { pronto, conta, itens, erro, versoes, anonimos, contas } = useArmazem()
   const [, setTema] = usePref<Tema>('tema', 'sistema')
   const tema = useTemaEfetivo()
   const fecharLista = useRef((): boolean => false)
@@ -253,7 +253,7 @@ export default function App() {
             <Lousa key={`${aberto.id}:${versoes[aberto.id] ?? 0}`} inicial={aberto} organizarJa={recem.current === aberto.id && !versoes[aberto.id]} ativo onSalvar={salvar} />
           </main>
         ) : (
-          <Inicio logado={!!conta} onCriar={nascer} onAbrirCopia={abrirArquivo} onEntrar={() => setEntrando(true)} />
+          <Inicio logado={!!conta} onCriar={nascer} onAbrirCopia={abrirArquivo} onEntrar={contas ? () => setEntrando(true) : undefined} />
         )}
       </div>
       {novo && (

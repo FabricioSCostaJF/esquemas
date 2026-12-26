@@ -10,6 +10,13 @@ export SSHPASS="$HOSTINGER_PASS"
 sshpass -e ssh -p 65002 -o StrictHostKeyChecking=accept-new "$HOSTINGER_USER@$HOSTINGER_HOST" bash -s -- "$HOSTINGER_FOLDER" <<'REMOTO'
 set -euo pipefail
 pub="${1%/}"; priv="$(dirname "$pub")/esquemas-private"; site="$pub/esquemas"; dir="$priv/backups"
+if [ ! -f "$priv/config.php" ] && [ -f "$site/api/index.php" ] && [ -f "$site/manifest.webmanifest" ]; then
+  # Publicado sem contas: não há banco, guarda só o site.
+  umask 077; mkdir -p "$dir"; ts=$(TZ=America/Sao_Paulo date +%Y%m%d-%H%M%S)
+  tar -czf "$dir/esquemas-site-$ts.tar.gz" -C "$site" .
+  ls -1t "$dir"/esquemas-site-*.tar.gz 2>/dev/null | tail -n +11 | xargs -r rm -f
+  echo "backup ok (sem contas): esquemas-site-$ts.tar.gz"; exit 0
+fi
 if [ ! -f "$priv/config.php" ]; then
   # Primeira publicação: a pasta tem de estar vazia (fora a página padrão da Hostinger), porque o deploy apaga o que sobra.
   sobra=$(find "$site" -mindepth 1 -maxdepth 1 ! -name default.php ! -name .well-known ! -name cgi-bin 2>/dev/null | head -5 || true)

@@ -25,12 +25,14 @@ interface Estado {
   /** Esquemas feitos sem login, esperando ir para a conta. */
   anonimos: number
   google: string
+  /** false: o site roda sem contas (sem banco); some o "Entrar". */
+  contas: boolean
   ensaio: boolean
 }
 
 const ANON = 'anon'
 const CHAVE_CONTA = 'esq.conta'
-let est: Estado = { pronto: false, conta: null, itens: [], gravando: false, nuvem: 'local', erro: null, versoes: {}, anonimos: 0, google: '', ensaio: false }
+let est: Estado = { pronto: false, conta: null, itens: [], gravando: false, nuvem: 'local', erro: null, versoes: {}, anonimos: 0, google: '', ensaio: false, contas: true }
 let regs = new Map<string, Reg>()
 /** Sobe a cada troca de conta: resposta de rede que chega depois é ignorada. */
 let geracao = 0
@@ -425,8 +427,8 @@ async function trocarConta(conta: Conta) {
 }
 
 export async function lerConfig() {
-  const c = await api<{ usuario: Conta | null; google: string; ensaio: boolean }>('eu')
-  publicar({ google: c.google, ensaio: c.ensaio })
+  const c = await api<{ usuario: Conta | null; google: string; ensaio: boolean; contas?: boolean }>('eu')
+  publicar({ google: c.google, ensaio: c.ensaio, contas: c.contas !== false })
   return c
 }
 

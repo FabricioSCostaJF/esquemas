@@ -64,7 +64,7 @@ export function CartoesModelo({ onCriar }: { onCriar: (m: Modelo) => void }) {
   )
 }
 
-export function Inicio({ logado, onCriar, onAbrirCopia, onEntrar }: { logado: boolean; onCriar: (m: Modelo) => void; onAbrirCopia: () => void; onEntrar: () => void }) {
+export function Inicio({ logado, onCriar, onAbrirCopia, onEntrar }: { logado: boolean; onCriar: (m: Modelo) => void; onAbrirCopia: () => void; onEntrar?: () => void }) {
   return (
     <main className="min-w-0 flex-1 overflow-y-auto">
       <div className="mx-auto flex min-h-full max-w-3xl flex-col justify-center px-5 py-8">
@@ -79,7 +79,7 @@ export function Inicio({ logado, onCriar, onAbrirCopia, onEntrar }: { logado: bo
           <button type="button" onClick={onAbrirCopia} className="inline-flex items-center gap-1.5 text-primary hover:underline">
             <FolderOpen className="size-4" /> Abrir uma cópia salva
           </button>
-          {!logado && (
+          {!logado && onEntrar && (
             <button type="button" onClick={onEntrar} className="text-primary hover:underline">
               Entrar para abrir em qualquer computador
             </button>

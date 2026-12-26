@@ -186,7 +186,7 @@ function Excluir({ onFechar }: { onFechar: () => void }) {
 }
 
 export function MenuConta({ onEntrar, onAbrirCopia, escuro, onTema }: { onEntrar: () => void; onAbrirCopia: () => void; escuro: boolean; onTema: () => void }) {
-  const { conta, anonimos, nuvem, itens } = useArmazem()
+  const { conta, anonimos, nuvem, itens, contas } = useArmazem()
   const [aberto, setAberto] = useState(false)
   const [janela, setJanela] = useState<'levar' | 'excluir' | { sair: number } | null>(null)
   const [semFoto, setSemFoto] = useState(false)
@@ -222,7 +222,7 @@ export function MenuConta({ onEntrar, onAbrirCopia, escuro, onTema }: { onEntrar
   ), [])
   return (
     <div ref={caixa} className="relative flex shrink-0 items-center gap-1.5">
-      {(!conta || nuvem === 'expirada') && (
+      {contas && (!conta || nuvem === 'expirada') && (
         <button type="button" onClick={onEntrar} className="h-8 rounded-lg border border-border px-3 text-xs font-semibold hover:bg-elevado">
           Entrar
         </button>
